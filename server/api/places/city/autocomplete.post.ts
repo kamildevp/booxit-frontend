@@ -1,5 +1,4 @@
 import autocompleteRequest from '~~/schemas/places/city/autocompleteRequest'
-import { getCityAutocompleteSuggestions } from '~~/server/utils/placesApi'
 
 export default defineEventHandler(async (event) => {
   const body = await readBody(event)
