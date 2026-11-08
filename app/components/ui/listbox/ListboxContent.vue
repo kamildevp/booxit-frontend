@@ -9,7 +9,9 @@ defineOptions({
   inheritAttrs: false,
 })
 
-const props = defineProps<ListboxContentProps & { class?: HTMLAttributes["class"] }>()
+const props = defineProps<ListboxContentProps & { 
+  class?: HTMLAttributes["class"] 
+}>()
 
 const delegatedProps = reactiveOmit(props, "class")
 
