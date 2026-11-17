@@ -10,12 +10,12 @@
                 "log_in": "Zaloguj się",
                 "account": "Konto"
             },
-            "combo_box": {
+            "combobox": {
                 "Input": {
                     "clear_button_label": "Wyczyść"
                 },
-                "Mobile": {
-                    "dialog": {
+                "mobile": {
+                    "DialogContent": {
                         "description": "Wybierz opcję",
                         "close_button_label": "Zamknij"
                     }
