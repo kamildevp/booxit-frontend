@@ -28,9 +28,20 @@
                 "text": "LUB"
             },
             "search_bar": {
-                "SearchBar": {
-                    "clear_button_label": "Wyczyść wyszukiwanie",
-                    "search_button_label": "Szukaj"
+                "mobile": {
+                    "DialogContent": {
+                        "close_button_label": "Zamknij",
+                        "description": "Wybierz opcję"
+                    }
+                },
+                "EmptyResults": {
+                    "empty_text": "Brak wyników"
+                },
+                "Input": {
+                    "clear_button_label": "Wyczyść wyszukiwanie"
+                },
+                "SubmitButton": {
+                    "label": "Szukaj"
                 }
             },
             "select": {

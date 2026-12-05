@@ -1,12 +1,12 @@
 <template>
   <AppSearchBar
-    v-model="search"
+    v-model:search-term="search"
     :items
-    :max-results="4"
     :placeholder="$t('components.organizations.SearchBar.placeholder')"
     :loading="pending"
     :size="size"
-    @apply="emit('apply', search)"
+    @submit="(value) => emit('submit', value)"
+    @select="onSelect"
     @clear="emit('clear')"
   >
     <template #item="{ item }">
@@ -38,9 +38,6 @@
         </div>
       </NuxtLinkLocale>
     </template>
-    <template #sideControl>
-      <slot name="sideControl" />
-    </template>
   </AppSearchBar>
 </template>
 
@@ -54,7 +51,7 @@ const props = defineProps<{
 }>()
 const emit = defineEmits<{
   (e: 'clear'): void
-  (e: 'apply', value?: string): void
+  (e: 'submit', value?: string): void
 }>()
 
 const {
@@ -75,4 +72,17 @@ const {
 watch(() => props.filtersState, () => {
   searchFiltersState.value = [...props.filtersState]
 })
+
+type Item = typeof items.value[number]
+
+function onSelect(item: Item, sourceEvent: MouseEvent | KeyboardEvent){
+  if(!(sourceEvent instanceof KeyboardEvent)){
+    return
+  }
+
+  const openInNewTab = sourceEvent.metaKey || sourceEvent.ctrlKey
+  navigateTo(`/organizations/${item.id}`, {
+    open: openInNewTab ? { target: '_blank' } : undefined,
+  })
+}
 </script>

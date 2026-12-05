@@ -19,8 +19,12 @@
         <OrganizationsSearchBar
           class="w-full h-fit lg:max-w-160"
           :filters-state="filtersState"
-          @apply="(value) => {
+          @submit="(value) => {
             setFilter('filters[name]', value)
+            applyFiltersAndSorting()
+          }"
+          @clear="() => {
+            setFilter('filters[name]', undefined)
             applyFiltersAndSorting()
           }"
         />

@@ -28,9 +28,20 @@
                 "text": "OR"
             },
             "search_bar": {
-                "SearchBar": {
-                    "clear_button_label": "Clear search",
-                    "search_button_label": "Search"
+                "mobile": {
+                    "DialogContent": {
+                        "close_button_label": "Close",
+                        "description": "Select option"
+                    }
+                },
+                "EmptyResults": {
+                    "empty_text": "No Results"
+                },
+                "Input": {
+                    "clear_button_label": "Clear search"
+                },
+                "SubmitButton": {
+                    "label": "Search"
                 }
             },
             "select": {

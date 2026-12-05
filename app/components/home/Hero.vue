@@ -23,7 +23,7 @@
       class="w-full max-w-xl lg:max-w-2xl"
       :filters-state="emptyFilters"
       size="lg"
-      @apply="onSearchApply"
+      @submit="onSearchSubmit"
     />
   </section>
 </template>
@@ -54,7 +54,7 @@ const benefits: Benefit[] = [
   },
 ]
 
-function onSearchApply(value?: string) {
+function onSearchSubmit(value?: string) {
   navigateTo(localePath({
     path: '/organizations',
     query: value ? { 'filters[name]': value } : {},
