@@ -19,7 +19,7 @@ const props = defineProps<ComboboxInputProps & {
 
 const emits = defineEmits<ComboboxInputEmits>()
 
-const delegatedProps = reactiveOmit(props, "class")
+const delegatedProps = reactiveOmit(props, "class", "size", "wrapperCls")
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits)
 
