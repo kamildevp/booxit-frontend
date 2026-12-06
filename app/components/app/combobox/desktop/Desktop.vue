@@ -35,6 +35,9 @@
         <template #empty>
           <slot name="empty" />
         </template>
+        <template #customOptions>
+          <slot name="customOptions" />
+        </template>
       </AppComboboxResults>
     </UiComboboxList>
   </UiCombobox>

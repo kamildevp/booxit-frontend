@@ -33,6 +33,9 @@
         <template #empty>
           <slot name="empty" />
         </template>
+        <template #customOptions>
+          <slot name="customOptions" />
+        </template>
       </AppComboboxMobileDialogContent>
     </UiDialog>
   </UiCombobox>

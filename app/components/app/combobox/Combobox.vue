@@ -17,6 +17,9 @@
       <template #empty>
         <slot name="empty" />
       </template>
+      <template #customOptions>
+        <slot name="customOptions" />
+      </template>
     </AppComboboxDesktop>
     <AppComboboxMobile
       v-bind="{ ...props, ...$attrs }"
@@ -34,6 +37,9 @@
       </template>
       <template #empty>
         <slot name="empty" />
+      </template>
+      <template #customOptions>
+        <slot name="customOptions" />
       </template>
     </AppComboboxMobile>
   </div>

@@ -1,4 +1,5 @@
 <template>
+    <slot name="customOptions" />
     <UiComboboxItem
       v-for="(item, indx) in items"
       :key="getKey(item)"
