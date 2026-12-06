@@ -38,21 +38,26 @@
   </UiCombobox>
 </template>
 
-<script setup lang="ts" generic="T">
+<script setup lang="ts" generic="T extends Item<K>, K extends string = DefaultItemKey">
+import type { DefaultItemKey, Item } from '../types';
 import type { ComboboxVariants } from '../variants'
 
 defineOptions({
   inheritAttrs: false,
 })
 
-interface Props {
-  items: T[]
+interface Props<
+  IK extends string,
+  IT extends Item<IK>,
+> {
+  items: IT[]
+  itemKey?: IK
   placeholder?: string
   loading?: boolean
   size?: ComboboxVariants['size']
   ignoreFilter?: boolean
 }
-const props = defineProps<Props>()
+const props = defineProps<Props<K, T>>()
 const modelValue = defineModel<string>()
 const searchTerm = defineModel<string>('searchTerm')
 const open = ref(false)

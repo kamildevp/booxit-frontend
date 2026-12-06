@@ -39,6 +39,7 @@
     </UiDialogClose>
     <UiComboboxContent class="overflow-auto">
       <AppComboboxResults
+        :itemKey
         :items
         :loading
         size="lg"
@@ -58,21 +59,26 @@
   </UiDialogContent>
 </template>
 
-<script setup lang="ts" generic="T">
+<script setup lang="ts" generic="T extends Item<K>, K extends string = DefaultItemKey">
 import { VisuallyHidden } from 'reka-ui'
 import type { ComboboxVariants } from '../variants'
+import type { DefaultItemKey, Item } from '../types';
 
 defineOptions({
   inheritAttrs: false,
 })
 
-interface Props {
-  items: T[]
+interface Props<
+  IK extends string,
+  IT extends Item<IK>,
+> {
+  items: IT[]
+  itemKey?: IK
   placeholder?: string
   loading?: boolean
   size?: ComboboxVariants['size']
 }
-defineProps<Props>()
+defineProps<Props<K, T>>()
 const searchTerm = defineModel<string>('searchTerm')
 const viewportHeight = ref<number | undefined>(undefined)
 const emit = defineEmits<{
