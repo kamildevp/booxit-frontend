@@ -3,7 +3,7 @@
     <UiComboboxItem
       v-for="(item, indx) in items"
       :key="getKey(item)"
-      :value="item as AcceptableValue" 
+      :value="getKey(item)" 
       @select="emit('select', item)"
     >
       <slot name="item" :item :index="indx">

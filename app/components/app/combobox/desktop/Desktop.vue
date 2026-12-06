@@ -25,6 +25,7 @@
         :itemKey
         :items
         :loading
+        @select="(value) => emit('select', value)"
       >
         <template #item="slotProps">
           <slot
@@ -66,4 +67,7 @@ interface Props<
 defineProps<Props<K, T>>()
 const modelValue = defineModel<string>()
 const searchTerm = defineModel<string>('searchTerm')
+const emit = defineEmits<{
+  (e: 'select', item: T): void
+}>()
 </script>

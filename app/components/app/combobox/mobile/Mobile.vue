@@ -20,7 +20,7 @@
           <slot name="inputIcon" />
         </template>
       </AppComboboxMobileDialogTrigger>
-      <AppComboboxMobileDialogContent v-bind="props" @select="open = false">
+      <AppComboboxMobileDialogContent v-bind="props" @select="onSelect">
         <template #inputIcon>
           <slot name="inputIcon" />
         </template>
@@ -64,4 +64,12 @@ const props = defineProps<Props<K, T>>()
 const modelValue = defineModel<string>()
 const searchTerm = defineModel<string>('searchTerm')
 const open = ref(false)
+const emit = defineEmits<{
+  (e: 'select', item: T): void
+}>()
+
+function onSelect(item: T) {
+  open.value = false
+  emit('select', item)
+}
 </script>

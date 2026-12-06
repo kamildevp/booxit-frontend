@@ -4,6 +4,7 @@
       v-bind="{ ...props, ...$attrs }"
       v-model:searchTerm="searchTerm"
       v-model="modelValue"
+      @select="(value) => emit('select', value)"
     >
       <template #inputIcon>
         <slot name="inputIcon" />
@@ -25,6 +26,7 @@
       v-bind="{ ...props, ...$attrs }"
       v-model:searchTerm="searchTerm"
       v-model="modelValue"
+      @select="(value) => emit('select', value)"
     >
       <template #inputIcon>
         <slot name="inputIcon" />
@@ -67,4 +69,7 @@ interface Props<
 const props = defineProps<Props<K, T>>()
 const modelValue = defineModel<string>()
 const searchTerm = defineModel<string>('searchTerm')
+const emit = defineEmits<{
+  (e: 'select', item: T): void
+}>()
 </script>
