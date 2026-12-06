@@ -30,17 +30,22 @@
   </ul>
 </template>
 
-<script setup lang="ts" generic="T extends string | { id: string | number }">
+<script setup lang="ts" generic="T extends Item<K>, K extends string = DefaultItemKey">
+import type { DefaultItemKey, Item } from './types';
 import type { SearchBarVariants } from './variants';
 import { textVariants } from './variants';
 
-interface Props {
+interface Props<
+  IK extends string,
+  IT extends Item<IK>,
+> {
+  items: IT[]
   id: string
-  items: T[]
+  itemKey?: IK
   loading?: boolean
   size?: SearchBarVariants['size']
 }
-const props = defineProps<Props>()
+const props = defineProps<Props<K, T>>()
 const activeItemIndx = defineModel<number>('activeItemIndx')
 const listRef = useTemplateRef('list')
 const emit = defineEmits<{
@@ -72,8 +77,13 @@ function moveActive(direction: boolean) {
   }
 }
 
-function getKey(item: T) {
-  return typeof item === 'string' ? item : item.id
+function getKey(item: Item<K>): string | number {
+  if (typeof item === 'string') {
+    return item
+  }
+
+  const key = (props.itemKey ?? 'id') as K
+  return item[key]
 }
 
 defineExpose({ moveActive })

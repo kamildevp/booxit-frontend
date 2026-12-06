@@ -50,17 +50,22 @@
   </div>
 </template>
 
-<script setup lang="ts" generic="T extends string | { id: string | number }">
+<script setup lang="ts" generic="T extends Item<K>, K extends string = DefaultItemKey">
+import type { DefaultItemKey, Item } from './types';
 import type { SearchBarVariants } from './variants';
 
-  interface Props {
-    items: T[]
+  interface Props<
+    IK extends string,
+    IT extends Item<IK>,
+  > {
+    items: IT[]
+    itemKey?: IK
     placeholder?: string
     loading?: boolean
     size?: SearchBarVariants['size']
   }
 
-  const props = defineProps<Props>()
+  const props = defineProps<Props<K, T>>()
   const searchTerm = defineModel<string>('searchTerm')
   const activeItemIndx = defineModel<number>('activeItemIndx')
   const emit = defineEmits<{
