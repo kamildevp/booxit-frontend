@@ -16,11 +16,12 @@
     </UiDialogHeader>
     <AppComboboxInput
       v-model:search-term="searchTerm"
+      :itemLabel
       :placeholder
       size="lg"
       hide-trigger
     >
-      <template #icon>
+      <template #inputIcon>
         <slot name="inputIcon" />
       </template>
     </AppComboboxInput>
@@ -62,10 +63,10 @@
   </UiDialogContent>
 </template>
 
-<script setup lang="ts" generic="T extends Item<K>, K extends string = DefaultItemKey">
+<script setup lang="ts" generic="T extends Item<K,L>, K extends string = DefaultItemKey, L extends string = DefaultItemLabel">
 import { VisuallyHidden } from 'reka-ui'
 import type { ComboboxVariants } from '../variants'
-import type { DefaultItemKey, Item } from '../types';
+import type { DefaultItemKey, DefaultItemLabel, Item } from '../types';
 
 defineOptions({
   inheritAttrs: false,
@@ -73,15 +74,17 @@ defineOptions({
 
 interface Props<
   IK extends string,
-  IT extends Item<IK>,
+  IL extends string,
+  IT extends Item<IK,IL>,
 > {
   items: IT[]
   itemKey?: IK
+  itemLabel?: IL
   placeholder?: string
   loading?: boolean
   size?: ComboboxVariants['size']
 }
-defineProps<Props<K, T>>()
+defineProps<Props<K,L,T>>()
 const searchTerm = defineModel<string>('searchTerm')
 const viewportHeight = ref<number | undefined>(undefined)
 const emit = defineEmits<{

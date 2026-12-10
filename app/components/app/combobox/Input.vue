@@ -7,6 +7,7 @@
       :size
       :readonly
       :class="inputCls"
+      :display-value="getDisplayValue"
     >
       <template #icon>
         <slot name="inputIcon"/>
@@ -17,11 +18,13 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="L extends string = DefaultItemLabel">
 import type { HTMLAttributes } from 'vue';
 import type { ComboboxVariants } from './variants'
+import type { DefaultItemLabel, ItemLabel } from './types';
 
-interface Props {
+interface Props<IL>{
+  itemLabel?: IL
   placeholder?: string
   size?: ComboboxVariants['size']
   hideTrigger?: boolean
@@ -29,6 +32,16 @@ interface Props {
   inputCls?: HTMLAttributes["class"]
 }
 
-const props = defineProps<Props>()
+const props = defineProps<Props<L>>()
 const searchTerm = defineModel<string>('searchTerm')
+
+function getDisplayValue(item?: ItemLabel<L> | null): string
+{
+  if(!item || typeof item === 'string'){
+    return item ?? ''
+  }
+
+  const key = (props.itemLabel ?? 'name') as L
+  return String(item[key])
+}
 </script>

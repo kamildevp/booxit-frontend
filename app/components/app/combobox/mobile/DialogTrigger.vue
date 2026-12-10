@@ -3,6 +3,7 @@
     <AppComboboxInput
       v-model:search-term="searchTerm"
       v-bind="$attrs"
+      :itemLabel
       :placeholder
       :size
       readonly
@@ -11,24 +12,26 @@
       aria-hidden="true"
       input-cls="pointer-events-none select-none caret-transparent"
     >
-      <template #icon>
+      <template #inputIcon>
         <slot name="inputIcon" />
       </template>
     </AppComboboxInput>
   </UiDialogTrigger>
 </template>
 
-<script setup lang="ts" generic="T">
+<script setup lang="ts" generic="L extends string = DefaultItemLabel">
+import type { DefaultItemLabel } from '../types';
 import type { ComboboxVariants } from '../variants'
 
 defineOptions({
   inheritAttrs: false,
 })
 
-interface Props {
+interface Props<IL>{
+  itemLabel?: IL
   placeholder?: string
   size?: ComboboxVariants['size']
 }
-defineProps<Props>()
+defineProps<Props<L>>()
 const searchTerm = defineModel<string>('searchTerm')
 </script>

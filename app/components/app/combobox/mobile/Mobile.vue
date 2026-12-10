@@ -12,6 +12,7 @@
     >
       <AppComboboxMobileDialogTrigger
         v-model:search-term="searchTerm"
+        :itemLabel
         :placeholder
         :size
         v-bind="$attrs"
@@ -41,8 +42,8 @@
   </UiCombobox>
 </template>
 
-<script setup lang="ts" generic="T extends Item<K>, K extends string = DefaultItemKey">
-import type { DefaultItemKey, Item } from '../types';
+<script setup lang="ts" generic="T extends Item<K,L>, K extends string = DefaultItemKey, L extends string = DefaultItemLabel">
+import type { DefaultItemKey, DefaultItemLabel, Item } from '../types';
 import type { ComboboxVariants } from '../variants'
 
 defineOptions({
@@ -51,17 +52,19 @@ defineOptions({
 
 interface Props<
   IK extends string,
-  IT extends Item<IK>,
+  IL extends string,
+  IT extends Item<IK,IL>,
 > {
   items: IT[]
   itemKey?: IK
+  itemLabel?: IL
   placeholder?: string
   loading?: boolean
   size?: ComboboxVariants['size']
   ignoreFilter?: boolean
 }
-const props = defineProps<Props<K, T>>()
-const modelValue = defineModel<string>()
+const props = defineProps<Props<K,L,T>>()
+const modelValue = defineModel<T>()
 const searchTerm = defineModel<string>('searchTerm')
 const open = ref(false)
 const emit = defineEmits<{

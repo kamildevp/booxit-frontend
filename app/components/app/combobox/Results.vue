@@ -3,7 +3,7 @@
     <UiComboboxItem
       v-for="(item, indx) in items"
       :key="getKey(item)"
-      :value="getKey(item)" 
+      :value="item" 
       @select="emit('select', item)"
     >
       <slot name="item" :item :index="indx">
@@ -23,14 +23,13 @@
     </UiComboboxEmpty>
 </template>
 
-<script setup lang="ts" generic="T extends Item<K>, K extends string = DefaultItemKey">
-import type { AcceptableValue } from 'reka-ui';
+<script setup lang="ts" generic="T extends ItemKey<K>, K extends string = DefaultItemKey">
 import { textVariants, type ComboboxVariants } from './variants';
-import type { DefaultItemKey, Item } from './types';
+import type { DefaultItemKey, Item, ItemKey } from './types';
 
 interface Props<
   IK extends string,
-  IT extends Item<IK>,
+  IT extends ItemKey<IK>,
 > {
   items: IT[]
   itemKey?: IK
@@ -38,12 +37,12 @@ interface Props<
   size?: ComboboxVariants['size']
 }
 
-const props = defineProps<Props<K, T>>()
+const props = defineProps<Props<K,T>>()
 const emit = defineEmits<{
   (e: 'select', item: T): void
 }>()
 
-function getKey(item: Item<K>): string | number {
+function getKey(item: ItemKey<K>): string | number {
   if (typeof item === 'string') {
     return item
   }
