@@ -1,13 +1,13 @@
 <template>
   <UiComboboxTrigger>
-    <ChevronDown :class="iconVariants({ size })"/>
+    <ChevronDown :class="chevronIconVariants({ size })"/>
   </UiComboboxTrigger>
 </template>
 
 <script setup lang="ts">
-import { ChevronDown } from '@lucide/vue';
+import { ChevronDown } from "lucide-vue-next";
 import type { ComboboxVariants } from './variants'
-import { iconVariants } from './variants'
+import { chevronIconVariants } from './variants'
 
 interface Props {
   size?: ComboboxVariants['size']

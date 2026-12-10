@@ -19,13 +19,13 @@ export const textVariants = cva(
   },
 )
 
-export const iconVariants = cva(
-  '',
+export const chevronIconVariants = cva(
+  'text-muted-foreground opacity-50',
   {
     variants: {
       size: {
-        default: 'min-w-6 min-h-6',
-        lg: 'min-w-7 min-h-7',
+        default: 'w-4 h-4',
+        lg: 'w-5 h-5',
       } satisfies Record<ComboboxVariants['size'], string>,
     },
     defaultVariants: {
