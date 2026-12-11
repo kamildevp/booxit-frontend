@@ -21,7 +21,11 @@
           <slot name="inputIcon" />
         </template>
       </AppComboboxMobileDialogTrigger>
-      <AppComboboxMobileDialogContent v-bind="props" @select="onSelect">
+      <AppComboboxMobileDialogContent 
+        v-bind="props"
+        v-model:search-term="searchTerm" 
+        @select="onSelect"
+      >
         <template #inputIcon>
           <slot name="inputIcon" />
         </template>
