@@ -1,82 +1,78 @@
 <template>
-  <UiCombobox 
-    resetModelValueOnClear
-    loop
-    :ignoreFilter
+  <UiCombobox
     v-model="modelValue"
+    reset-model-value-on-clear
+    loop
+    :ignore-filter
+    :by="itemKey ?? 'id'"
     :open
   >
-    <UiDialog
-      v-model:open="open"
-      modal
-    >
+    <UiDialog v-model:open="open">
       <AppComboboxMobileDialogTrigger
         v-model:search-term="searchTerm"
-        :itemLabel
         :placeholder
+        :label
         :size
+        :variant
         v-bind="$attrs"
+        @clear="onClear"
       >
-        <template #inputIcon>
-          <slot name="inputIcon" />
+        <template
+          v-for="(_, name) in $slots"
+          #[name]="slotProps"
+        >
+          <slot
+            :name
+            v-bind="slotProps ?? {}"
+          />
         </template>
       </AppComboboxMobileDialogTrigger>
-      <AppComboboxMobileDialogContent 
+      <AppComboboxMobileDialogContent
         v-bind="props"
-        v-model:search-term="searchTerm" 
+        v-model:search-term="searchTerm"
         @select="onSelect"
+        @search="(term) => emit('search', term)"
+        @clear="emit('clear')"
       >
-        <template #inputIcon>
-          <slot name="inputIcon" />
-        </template>
-        <template #item="slotProps">
-            <slot
-              name="item"
-              v-bind="slotProps"
-            />
-        </template>
-        <template #empty>
-          <slot name="empty" />
-        </template>
-        <template #customOptions>
-          <slot name="customOptions" />
+        <template
+          v-for="(_, name) in $slots"
+          #[name]="slotProps"
+        >
+          <slot
+            :name
+            v-bind="slotProps ?? {}"
+          />
         </template>
       </AppComboboxMobileDialogContent>
     </UiDialog>
   </UiCombobox>
 </template>
 
-<script setup lang="ts" generic="T extends Item<K,L>, K extends string = DefaultItemKey, L extends string = DefaultItemLabel">
-import type { DefaultItemKey, DefaultItemLabel, Item } from '../types';
-import type { ComboboxVariants } from '../variants'
+<script setup lang="ts" generic="T extends Item<K, L>, K extends string = DefaultItemKey, L extends string = DefaultItemLabel">
+import type { ComboboxProps, DefaultItemKey, DefaultItemLabel, Item } from '../types'
 
 defineOptions({
   inheritAttrs: false,
 })
 
-interface Props<
-  IK extends string,
-  IL extends string,
-  IT extends Item<IK,IL>,
-> {
-  items: IT[]
-  itemKey?: IK
-  itemLabel?: IL
-  placeholder?: string
-  loading?: boolean
-  size?: ComboboxVariants['size']
-  ignoreFilter?: boolean
-}
-const props = defineProps<Props<K,L,T>>()
+const props = defineProps<ComboboxProps<K, L, T>>()
 const modelValue = defineModel<T>()
 const searchTerm = defineModel<string>('searchTerm')
-const open = ref(false)
+const open = defineModel<boolean>('open', { default: false })
 const emit = defineEmits<{
   (e: 'select', item: T): void
+  (e: 'search', term: string): void
+  (e: 'clear'): void
 }>()
 
 function onSelect(item: T) {
   open.value = false
   emit('select', item)
+}
+
+function onClear() {
+  emit('search', '')
+  emit('clear')
+  open.value = true
 }
 </script>

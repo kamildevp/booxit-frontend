@@ -1,54 +1,54 @@
 <template>
-    <slot name="customOptions" />
-    <UiComboboxItem
-      v-for="(item, indx) in items"
-      :key="getKey(item)"
-      :value="item" 
-      @select="emit('select', item)"
+  <slot name="customOptions" />
+  <UiComboboxItem
+    v-for="(item, index) in items"
+    :key="getItemKey(item, itemKey)"
+    :value="item"
+    @select="emit('select', item)"
+  >
+    <slot
+      name="item"
+      :item
+      :index
     >
-      <slot name="item" :item :index="indx">
-        <span :class="textVariants({ size })">{{ item }}</span>
-      </slot>
-    </UiComboboxItem>
-    <div
-      v-if="loading"
-      role="presentation"
-    >
-      <UiSpinner class="size-10 m-4 mx-auto" />
-    </div>
-    <UiComboboxEmpty v-if="!loading && items.length === 0">
-      <slot name="empty">
-        <AppComboboxEmptyResults />
-      </slot>
-    </UiComboboxEmpty>
+      <span :class="textVariants({ size })">{{ getItemLabel(item, itemLabel) }}</span>
+    </slot>
+  </UiComboboxItem>
+  <div v-if="loading">
+    <UiSpinner
+      class="size-10 m-4 mx-auto"
+      :aria-label="$t('components.app.combobox.Results.loading')"
+    />
+  </div>
+  <div
+    v-if="!loading && items.length === 0"
+    class="py-6 text-center text-sm"
+  >
+    <slot name="empty">
+      <AppComboboxEmptyResults />
+    </slot>
+  </div>
 </template>
 
-<script setup lang="ts" generic="T extends ItemKey<K>, K extends string = DefaultItemKey">
-import { textVariants, type ComboboxVariants } from './variants';
-import type { DefaultItemKey, Item, ItemKey } from './types';
+<script setup lang="ts" generic="T extends Item<K, L>, K extends string = DefaultItemKey, L extends string = DefaultItemLabel">
+import { textVariants, type ComboboxVariants } from './variants'
+import type { DefaultItemKey, DefaultItemLabel, Item } from './types'
+import { getItemKey, getItemLabel } from './utils'
 
 interface Props<
   IK extends string,
-  IT extends ItemKey<IK>,
+  IL extends string,
+  IT extends Item<IK, IL>,
 > {
   items: IT[]
   itemKey?: IK
+  itemLabel?: IL
   loading?: boolean
   size?: ComboboxVariants['size']
 }
 
-const props = defineProps<Props<K,T>>()
+defineProps<Props<K, L, T>>()
 const emit = defineEmits<{
   (e: 'select', item: T): void
 }>()
-
-function getKey(item: ItemKey<K>): string | number {
-  if (typeof item === 'string') {
-    return item
-  }
-
-  const key = (props.itemKey ?? 'id') as K
-  return item[key]
-}
-
 </script>

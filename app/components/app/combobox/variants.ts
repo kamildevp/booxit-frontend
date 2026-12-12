@@ -2,7 +2,23 @@ import { cva } from 'class-variance-authority'
 
 export type ComboboxVariants = {
   size: 'default' | 'lg'
+  variant: 'default' | 'ghost'
 }
+
+export const containerVariants = cva(
+  'flex items-center gap-1 px-2 rounded-full',
+  {
+    variants: {
+      variant: {
+        default: 'bg-input/30 border has-focus-visible:border-primary',
+        ghost: '',
+      } satisfies Record<ComboboxVariants['variant'], string>,
+    },
+    defaultVariants: {
+      variant: 'default',
+    },
+  },
+)
 
 export const textVariants = cva(
   '',
@@ -20,7 +36,7 @@ export const textVariants = cva(
 )
 
 export const chevronIconVariants = cva(
-  'text-muted-foreground opacity-50',
+  'shrink-0 text-muted-foreground opacity-50',
   {
     variants: {
       size: {

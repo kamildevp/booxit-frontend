@@ -8,7 +8,7 @@
   >
     <UiDialogHeader>
       <UiDialogTitle class="text-2xl">
-        {{ placeholder }}
+        {{ label ?? placeholder }}
       </UiDialogTitle>
       <VisuallyHidden>
         <UiDialogDescription>{{ $t('components.app.combobox.mobile.DialogContent.description') }}</UiDialogDescription>
@@ -16,13 +16,23 @@
     </UiDialogHeader>
     <AppComboboxInput
       v-model:search-term="searchTerm"
-      :itemLabel
+      :item-label
       :placeholder
+      :label
+      :readonly
       size="lg"
       hide-trigger
+      @search="(term) => emit('search', term)"
+      @clear="emit('clear')"
     >
-      <template #inputIcon>
-        <slot name="inputIcon" />
+      <template
+        v-for="(_, name) in $slots"
+        #[name]="slotProps"
+      >
+        <slot
+          :name
+          v-bind="slotProps ?? {}"
+        />
       </template>
     </AppComboboxInput>
     <UiDialogClose as-child>
@@ -38,70 +48,58 @@
         />
       </UiButton>
     </UiDialogClose>
-    <UiComboboxContent class="overflow-auto">
+    <UiComboboxContent
+      class="overflow-auto"
+      :aria-busy="loading"
+    >
       <AppComboboxResults
-        :itemKey
+        :item-key
+        :item-label
         :items
         :loading
         size="lg"
         @select="(value) => emit('select', value)"
       >
-        <template #item="slotProps">
-            <slot
-              name="item"
-              v-bind="slotProps"
-            />
-        </template>
-        <template #empty>
-          <slot name="empty" />
-        </template>
-        <template #customOptions>
-          <slot name="customOptions" />
+        <template
+          v-for="(_, name) in $slots"
+          #[name]="slotProps"
+        >
+          <slot
+            :name
+            v-bind="slotProps ?? {}"
+          />
         </template>
       </AppComboboxResults>
     </UiComboboxContent>
   </UiDialogContent>
 </template>
 
-<script setup lang="ts" generic="T extends Item<K,L>, K extends string = DefaultItemKey, L extends string = DefaultItemLabel">
+<script setup lang="ts" generic="T extends Item<K, L>, K extends string = DefaultItemKey, L extends string = DefaultItemLabel">
 import { VisuallyHidden } from 'reka-ui'
-import type { ComboboxVariants } from '../variants'
-import type { DefaultItemKey, DefaultItemLabel, Item } from '../types';
+import type { ComboboxProps, DefaultItemKey, DefaultItemLabel, Item } from '../types'
 
 defineOptions({
   inheritAttrs: false,
 })
 
-interface Props<
-  IK extends string,
-  IL extends string,
-  IT extends Item<IK,IL>,
-> {
-  items: IT[]
-  itemKey?: IK
-  itemLabel?: IL
-  placeholder?: string
-  loading?: boolean
-  size?: ComboboxVariants['size']
-}
-defineProps<Props<K,L,T>>()
+defineProps<ComboboxProps<K, L, T>>()
 const searchTerm = defineModel<string>('searchTerm')
-const viewportHeight = ref<number | undefined>(undefined)
+const viewportHeight = ref<number>()
 const emit = defineEmits<{
   (e: 'select', item: T): void
+  (e: 'search', term: string): void
+  (e: 'clear'): void
 }>()
 
-const onViewportResize = () => {
-  if (window.visualViewport) {
-    viewportHeight.value = window.visualViewport.height
-  }
+function updateViewportHeight() {
+  viewportHeight.value = window.visualViewport?.height
 }
 
-onMounted(() =>
-  window.visualViewport?.addEventListener('resize', onViewportResize),
-)
-onUnmounted(() => {
-  window.visualViewport?.removeEventListener('resize', onViewportResize)
+onMounted(() => {
+  updateViewportHeight()
+  window.visualViewport?.addEventListener('resize', updateViewportHeight)
 })
-
+onUnmounted(() => {
+  window.visualViewport?.removeEventListener('resize', updateViewportHeight)
+})
 </script>

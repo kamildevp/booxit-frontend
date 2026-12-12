@@ -1,37 +1,70 @@
 <template>
-  <UiDialogTrigger class="md:hidden w-full" as-child>
-    <AppComboboxInput
-      v-model:search-term="searchTerm"
-      v-bind="$attrs"
-      :itemLabel
-      :placeholder
+  <div
+    :class="cn(containerVariants({ variant }), 'md:hidden w-full')"
+    v-bind="$attrs"
+  >
+    <UiDialogTrigger as-child>
+      <button
+        type="button"
+        class="flex flex-1 min-w-0 items-center gap-2 text-left outline-hidden"
+        :aria-label="accessibleName"
+      >
+        <slot name="inputIcon">
+          <UiComboboxSearchIcon :size />
+        </slot>
+        <span
+          :class="cn(
+            inputVariants({ size }),
+            'items-center min-w-0',
+            !searchTerm && 'text-muted-foreground',
+          )"
+        >
+          <span class="truncate">{{ searchTerm || placeholder }}</span>
+        </span>
+        <ChevronDown
+          v-if="!searchTerm"
+          :class="chevronIconVariants({ size })"
+          aria-hidden="true"
+        />
+      </button>
+    </UiDialogTrigger>
+    <AppComboboxCancel
+      v-if="searchTerm"
       :size
-      readonly
-      tabindex="-1"
-      inputmode="none"
-      aria-hidden="true"
-      input-cls="pointer-events-none select-none caret-transparent"
-    >
-      <template #inputIcon>
-        <slot name="inputIcon" />
-      </template>
-    </AppComboboxInput>
-  </UiDialogTrigger>
+      @click="onClear"
+    />
+  </div>
 </template>
 
-<script setup lang="ts" generic="L extends string = DefaultItemLabel">
-import type { DefaultItemLabel } from '../types';
-import type { ComboboxVariants } from '../variants'
+<script setup lang="ts">
+import { ChevronDown } from 'lucide-vue-next'
+import { cn } from 'cn'
+import { inputVariants } from '~/components/ui/combobox/variants'
+import { chevronIconVariants, containerVariants, type ComboboxVariants } from '../variants'
 
 defineOptions({
   inheritAttrs: false,
 })
 
-interface Props<IL>{
-  itemLabel?: IL
+interface Props {
   placeholder?: string
+  label?: string
   size?: ComboboxVariants['size']
+  variant?: ComboboxVariants['variant']
 }
-defineProps<Props<L>>()
+const props = defineProps<Props>()
 const searchTerm = defineModel<string>('searchTerm')
+const emit = defineEmits<{
+  (e: 'clear'): void
+}>()
+
+function onClear() {
+  searchTerm.value = ''
+  emit('clear')
+}
+
+const accessibleName = computed(() => {
+  const name = props.label ?? props.placeholder ?? ''
+  return searchTerm.value ? `${name}: ${searchTerm.value}` : name
+})
 </script>

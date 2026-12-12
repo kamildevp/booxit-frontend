@@ -11,8 +11,14 @@
                 "account": "Konto"
             },
             "combobox": {
-                "Input": {
+                "Cancel": {
                     "clear_button_label": "Wyczyść"
+                },
+                "Trigger": {
+                    "label": "Pokaż opcje"
+                },
+                "Results": {
+                    "loading": "Ładowanie..."
                 },
                 "mobile": {
                     "DialogContent": {
@@ -21,7 +27,7 @@
                     }
                 },
                 "EmptyResults": {
-                    "empty_text":"Brak wyników"
+                    "empty_text": "Brak wyników"
                 }
             },
             "OptionsSeparator": {
@@ -176,7 +182,7 @@
                     },
                     "refine_error": {
                         "password_confirmation": {
-                            "match": "Hasła nie są takie same" 
+                            "match": "Hasła nie są takie same"
                         }
                     },
                     "server_error": {
@@ -234,7 +240,7 @@
                         },
                         "refine_error": {
                             "password_confirmation": {
-                                "match": "Hasła nie są takie same" 
+                                "match": "Hasła nie są takie same"
                             }
                         }
                     },

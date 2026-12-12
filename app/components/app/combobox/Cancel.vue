@@ -3,7 +3,7 @@
     <UiButton
       variant="ghost"
       class="h-auto p-1"
-      :aria-label="$t('components.app.combobox.Cancel.clear_button_label')" 
+      :aria-label="$t('components.app.combobox.Cancel.clear_button_label')"
     >
       <Icon
         name="ic:round-close"
@@ -14,12 +14,9 @@
 </template>
 
 <script setup lang="ts">
-import type { ComboboxVariants } from './variants'
-import { clearIconVariants } from './variants'
+import { clearIconVariants, type ComboboxVariants } from './variants'
 
-interface Props {
+defineProps<{
   size?: ComboboxVariants['size']
-}
-
-const props = defineProps<Props>()
+}>()
 </script>

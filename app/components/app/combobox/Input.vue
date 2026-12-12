@@ -1,47 +1,59 @@
 <template>
-  <div class="flex bg-input/30 rounded-full border has-focus:border-primary px-2 items-center gap-1">
-    <UiComboboxInput 
+  <div :class="containerVariants({ variant })">
+    <UiComboboxInput
       v-model="searchTerm"
       wrapper-cls="flex-1 px-0"
       :placeholder
+      :aria-label="label ?? placeholder"
       :size
       :readonly
       :class="inputCls"
-      :display-value="getDisplayValue"
+      :display-value="(item) => getItemLabel(item, itemLabel)"
+      @input="(e: Event) => emit('search', (e.target as HTMLInputElement).value)"
     >
       <template #icon>
-        <slot name="inputIcon"/>
+        <slot name="inputIcon" />
       </template>
     </UiComboboxInput>
-    <AppComboboxCancel v-if="searchTerm && searchTerm.length > 0" :size/>
-    <AppComboboxTrigger v-else-if="!hideTrigger" :size/>
+    <AppComboboxCancel
+      v-if="searchTerm"
+      :size
+      @click="onClear"
+    />
+    <AppComboboxTrigger
+      v-else-if="!hideTrigger"
+      :size
+    />
   </div>
 </template>
 
 <script setup lang="ts" generic="L extends string = DefaultItemLabel">
-import type { HTMLAttributes } from 'vue';
-import type { ComboboxVariants } from './variants'
-import type { DefaultItemLabel, ItemLabel } from './types';
+import type { HTMLAttributes } from 'vue'
+import { containerVariants, type ComboboxVariants } from './variants'
+import type { DefaultItemLabel } from './types'
+import { getItemLabel } from './utils'
 
-interface Props<IL>{
+interface Props<IL> {
   itemLabel?: IL
   placeholder?: string
+  label?: string
   size?: ComboboxVariants['size']
+  variant?: ComboboxVariants['variant']
   hideTrigger?: boolean
   readonly?: boolean
-  inputCls?: HTMLAttributes["class"]
+  inputCls?: HTMLAttributes['class']
 }
 
-const props = defineProps<Props<L>>()
+defineProps<Props<L>>()
 const searchTerm = defineModel<string>('searchTerm')
+const emit = defineEmits<{
+  (e: 'search', term: string): void
+  (e: 'clear'): void
+}>()
 
-function getDisplayValue(item?: ItemLabel<L> | null): string
-{
-  if(!item || typeof item === 'string'){
-    return item ?? ''
-  }
-
-  const key = (props.itemLabel ?? 'name') as L
-  return String(item[key])
+function onClear() {
+  searchTerm.value = ''
+  emit('search', '')
+  emit('clear')
 }
 </script>

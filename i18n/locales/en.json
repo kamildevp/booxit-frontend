@@ -14,6 +14,12 @@
                 "Cancel": {
                     "clear_button_label": "Clear"
                 },
+                "Trigger": {
+                    "label": "Show options"
+                },
+                "Results": {
+                    "loading": "Loading..."
+                },
                 "mobile": {
                     "DialogContent": {
                         "description": "Select option",
@@ -21,7 +27,7 @@
                     }
                 },
                 "EmptyResults": {
-                    "empty_text":"No Results"
+                    "empty_text": "No Results"
                 }
             },
             "OptionsSeparator": {
@@ -176,7 +182,7 @@
                     },
                     "refine_error": {
                         "password_confirmation": {
-                            "match": "Passwords are not the same" 
+                            "match": "Passwords are not the same"
                         }
                     },
                     "server_error": {
@@ -234,7 +240,7 @@
                         },
                         "refine_error": {
                             "password_confirmation": {
-                                "match": "Passwords are not the same" 
+                                "match": "Passwords are not the same"
                             }
                         }
                     },

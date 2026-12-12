@@ -1,77 +1,70 @@
 <template>
-  <div class="h-full w-full">
+  <div class="w-full min-w-0">
     <AppComboboxDesktop
       v-bind="{ ...props, ...$attrs }"
-      v-model:searchTerm="searchTerm"
+      v-model:search-term="searchTerm"
+      v-model:open="desktopOpen"
       v-model="modelValue"
       @select="(value) => emit('select', value)"
+      @search="(term) => emit('search', term)"
+      @clear="emit('clear')"
     >
-      <template #inputIcon>
-        <slot name="inputIcon" />
-      </template>
-      <template #item="slotProps">
+      <template
+        v-for="(_, name) in $slots"
+        #[name]="slotProps"
+      >
         <slot
-          name="item"
-          v-bind="slotProps"
+          :name
+          v-bind="slotProps ?? {}"
         />
-      </template>
-      <template #empty>
-        <slot name="empty" />
-      </template>
-      <template #customOptions>
-        <slot name="customOptions" />
       </template>
     </AppComboboxDesktop>
     <AppComboboxMobile
       v-bind="{ ...props, ...$attrs }"
-      v-model:searchTerm="searchTerm"
+      v-model:search-term="searchTerm"
+      v-model:open="mobileOpen"
       v-model="modelValue"
       @select="(value) => emit('select', value)"
+      @search="(term) => emit('search', term)"
+      @clear="emit('clear')"
     >
-      <template #inputIcon>
-        <slot name="inputIcon" />
-      </template>
-      <template #item="slotProps">
+      <template
+        v-for="(_, name) in $slots"
+        #[name]="slotProps"
+      >
         <slot
-          name="item"
-          v-bind="slotProps"
+          :name
+          v-bind="slotProps ?? {}"
         />
-      </template>
-      <template #empty>
-        <slot name="empty" />
-      </template>
-      <template #customOptions>
-        <slot name="customOptions" />
       </template>
     </AppComboboxMobile>
   </div>
 </template>
 
-<script setup lang="ts" generic="T extends Item<K,L>, K extends string = DefaultItemKey, L extends string = DefaultItemLabel">
-import type { DefaultItemKey, DefaultItemLabel, Item } from './types';
-import type { ComboboxVariants } from './variants'
+<script setup lang="ts" generic="T extends Item<K, L>, K extends string = DefaultItemKey, L extends string = DefaultItemLabel">
+import type { ComboboxProps, DefaultItemKey, DefaultItemLabel, Item } from './types'
 
 defineOptions({
   inheritAttrs: false,
 })
 
-interface Props<
-  IK extends string,
-  IL extends string,
-  IT extends Item<IK,IL>,
-> {
-  items: IT[]
-  itemKey?: IK
-  itemLabel?: IL
-  placeholder?: string
-  loading?: boolean
-  size?: ComboboxVariants['size']
-  ignoreFilter?: boolean
-}
-const props = defineProps<Props<K,L,T>>()
+const props = defineProps<ComboboxProps<K, L, T>>()
 const modelValue = defineModel<T>()
 const searchTerm = defineModel<string>('searchTerm')
+const desktopOpen = ref(false)
+const mobileOpen = ref(false)
 const emit = defineEmits<{
   (e: 'select', item: T): void
+  (e: 'search', term: string): void
+  (e: 'openChange', open: boolean): void
+  (e: 'clear'): void
 }>()
+
+watch(() => desktopOpen.value || mobileOpen.value, value => emit('openChange', value))
+
+function close() {
+  desktopOpen.value = false
+  mobileOpen.value = false
+}
+defineExpose({ close })
 </script>
