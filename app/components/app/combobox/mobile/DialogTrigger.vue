@@ -3,15 +3,15 @@
     :class="cn(containerVariants({ variant }), 'md:hidden w-full')"
     v-bind="$attrs"
   >
+    <slot name="inputIcon">
+      <UiComboboxSearchIcon :size />
+    </slot>
     <UiDialogTrigger as-child>
       <button
         type="button"
-        class="flex flex-1 min-w-0 items-center gap-2 text-left outline-hidden"
+        class="flex flex-1 min-w-0 items-center gap-2 pl-1 text-left outline-hidden"
         :aria-label="accessibleName"
       >
-        <slot name="inputIcon">
-          <UiComboboxSearchIcon :size />
-        </slot>
         <span
           :class="cn(
             inputVariants({ size }),
