@@ -1,5 +1,6 @@
 <template>
   <UiButton
+    variant="ghost"
     :class="selectTriggerVariants({ size })"
     :size
   >
