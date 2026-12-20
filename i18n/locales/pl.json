@@ -30,6 +30,31 @@
                     "empty_text": "Brak wyników"
                 }
             },
+            "location_select": {
+                "CurrentLocation": {
+                    "label": "Moja lokalizacja",
+                    "description": "Użyj swojej obecnej lokalizacji"
+                },
+                "InputLengthWarning": {
+                    "text": "Wpisz co najmniej 3 znaki aby zobaczyć wyniki"
+                },
+                "LocationSelect": {
+                    "input_placeholder": "Lokalizacja",
+                    "locating": "Lokalizowanie...",
+                    "geolocation_error": {
+                        "denied": "Dostęp do lokalizacji jest zablokowany. Zezwól na niego w ustawieniach strony w przeglądarce i spróbuj ponownie",
+                        "unavailable": "Nie udało się ustalić Twojej lokalizacji",
+                        "timeout": "Ustalanie lokalizacji trwało zbyt długo. Spróbuj ponownie",
+                        "unsupported": "Twoja przeglądarka nie obsługuje lokalizacji"
+                    },
+                    "city_details_error": "Nie udało się wczytać wybranego miasta",
+                    "search_error": "Nie udało się wczytać wyników. Spróbuj ponownie",
+                    "search_hint": "Zacznij pisać, aby wyszukać miasto",
+                    "radius_label": "Promień wyszukiwania: {radius}",
+                    "radius_option": "+ {radius} km",
+                    "loading_city": "Wczytywanie wybranego miasta..."
+                }
+            },
             "OptionsSeparator": {
                 "text": "LUB"
             },

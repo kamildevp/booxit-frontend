@@ -1,4 +1,14 @@
-import z from "zod"
-import { resultSchema } from "~~/schemas/places/location/geocode/reverseGeocodeResponse"
+import type { z } from 'zod'
+import type { resultSchema } from '~~/schemas/places/location/geocode/reverseGeocodeResponse'
 
-export type LocationGeocodingDetails = z.infer<typeof resultSchema>
+export type ReverseGeocodeResult = z.infer<typeof resultSchema>
+
+export type LocationGeocodingDetails = {
+  placeId: string
+  label: string
+}
+
+export type LocationCords = {
+  lat: number
+  lng: number
+}

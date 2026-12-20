@@ -1,8 +1,9 @@
 import { z } from 'zod'
 import languageCode from '../../languageCode'
+import queryCoordinate from '../../queryCoordinate'
 
 export default z.object({
-  lat: z.coerce.number().min(-90).max(90),
-  lng: z.coerce.number().min(-180).max(180),
+  lat: queryCoordinate(-90, 90),
+  lng: queryCoordinate(-180, 180),
   languageCode,
 })

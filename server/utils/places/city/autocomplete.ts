@@ -1,7 +1,7 @@
 import autocompleteCityResponse from '~~/schemas/places/city/autocompleteResponse'
 import type { CityAutocompleteSuggestion } from '~~/types/places/city/autocomplete'
 import type { ZodObject } from 'zod'
-import { LanguageCode } from '~~/types/places/shared'
+import type { LanguageCode } from '~~/types/places/shared'
 
 const AUTOCOMPLETE_TTL = 60 * 60 * 24 * 90
 

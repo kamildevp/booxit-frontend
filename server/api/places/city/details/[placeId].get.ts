@@ -1,10 +1,11 @@
 import detailsRequest from '~~/schemas/places/city/detailsRequest'
+import placeIdSchema from '~~/schemas/places/placeId'
 
 export default defineEventHandler(async (event) => {
-  const placeId = getRouterParam(event, 'placeId')
+  const placeIdParsingResult = placeIdSchema.safeParse(getRouterParam(event, 'placeId'))
   const query = getQuery(event)
   const queryParsingResult = detailsRequest.safeParse(query)
-  if (!placeId || !queryParsingResult.success) {
+  if (!placeIdParsingResult.success || !queryParsingResult.success) {
     throw createError({
       statusMessage: 'Bad Request',
       status: 400,
@@ -13,7 +14,7 @@ export default defineEventHandler(async (event) => {
 
   const parsedQuery = queryParsingResult.data
   return getCityDetailsByPlaceId(
-    placeId,
+    placeIdParsingResult.data,
     parsedQuery.sessionToken,
     parsedQuery.languageCode,
   )
