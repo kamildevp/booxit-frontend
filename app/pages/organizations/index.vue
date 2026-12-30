@@ -5,6 +5,7 @@
       has-header
       has-filters
       :filters-schema="filtersSchema"
+      :filter-groups="filterGroups"
     >
       <template #row="{ item }">
         <OrganizationsListItem
@@ -30,6 +31,11 @@
         />
       </template>
       <template #filters="{ getFilter, setFilter, removeAppliedFilters }">
+        <ListFiltersTypeLocation
+          :get-filter="getFilter"
+          :set-filter="setFilter"
+          :remove-applied-filters="removeAppliedFilters"
+        />
         <ListFilterWrapper
           title="Category"
           icon="ic:round-category"
@@ -57,9 +63,12 @@
 <script setup lang="ts">
 import z from 'zod'
 import serviceCategory, { categories } from '~~/schemas/services/category'
+import locationFilters, { locationFilterKeys } from '~~/schemas/places/locationFilters'
 
-const filtersSchema = z.object({
+const filtersSchema = locationFilters.safeExtend({
   'filters[name]': z.string().min(1).optional(),
   'filters[service_category][]': z.array(serviceCategory).optional(),
 })
+
+const filterGroups = [Object.values(locationFilterKeys)]
 </script>

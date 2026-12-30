@@ -328,6 +328,11 @@
                 "Mobile": {
                     "drawer_trigger_text": "Filtry",
                     "drawer_title": "Filtry"
+                },
+                "type": {
+                    "Location": {
+                        "title": "Lokalizacja"
+                    }
                 }
             },
             "filter-wrapper": {
