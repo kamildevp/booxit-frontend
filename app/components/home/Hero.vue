@@ -1,5 +1,5 @@
 <template>
-  <section class="flex flex-col gap-6 items-center p-4 md:p-10">
+  <section class="flex flex-col gap-6 items-center p-4 md:py-10 lg:px-10">
     <div class="hidden md:flex flex-wrap justify-center gap-4">
       <UiBadge
         v-for="benefit, indx in benefits"
@@ -19,21 +19,14 @@
     <p class="text-base md:text-lg lg:text-xl max-w-xl lg:max-w-2xl text-muted-foreground leading-relaxed text-center">
       {{ $t('components.home.hero.description') }}
     </p>
-    <OrganizationsSearchBar
-      class="w-full max-w-xl lg:max-w-2xl"
-      :filters-state="emptyFilters"
+    <AppOrganizationsMainSearchBar
+      class="w-full max-w-xl md:max-w-3xl lg:max-w-5xl"
       size="lg"
-      @submit="onSearchSubmit"
     />
   </section>
 </template>
 
 <script setup lang="ts">
-import type { FiltersState } from '~~/types/list'
-
-const localePath = useLocalePath()
-const emptyFilters: FiltersState = []
-
 type Benefit = {
   icon: string
   text: string
@@ -53,11 +46,4 @@ const benefits: Benefit[] = [
     text: 'components.home.hero.benefits.instant',
   },
 ]
-
-function onSearchSubmit(value?: string) {
-  navigateTo(localePath({
-    path: '/organizations',
-    query: value ? { 'filters[name]': value } : {},
-  }))
-}
 </script>
