@@ -10,27 +10,69 @@
                 "log_in": "Zaloguj się",
                 "account": "Konto"
             },
-            "combo_box": {
-                "Input": {
-                    "clear_button_label": "Wyczyść"
+            "combobox": {
+                "Cancel": {
+                    "clear_button_label": "Wyczyść pole"
                 },
-                "Mobile": {
-                    "dialog": {
+                "Trigger": {
+                    "label": "Pokaż opcje"
+                },
+                "Results": {
+                    "loading": "Ładowanie..."
+                },
+                "mobile": {
+                    "DialogContent": {
                         "description": "Wybierz opcję",
                         "close_button_label": "Zamknij"
                     }
                 },
                 "EmptyResults": {
-                    "empty_text":"Brak wyników"
+                    "empty_text": "Brak wyników"
+                }
+            },
+            "location_select": {
+                "CurrentLocation": {
+                    "label": "Moja lokalizacja",
+                    "description": "Użyj swojej obecnej lokalizacji"
+                },
+                "InputLengthWarning": {
+                    "text": "Wpisz co najmniej 3 znaki aby zobaczyć wyniki"
+                },
+                "LocationSelect": {
+                    "input_placeholder": "Lokalizacja",
+                    "locating": "Lokalizowanie...",
+                    "geolocation_error": {
+                        "denied": "Dostęp do lokalizacji jest zablokowany. Zezwól na niego w ustawieniach strony w przeglądarce i spróbuj ponownie",
+                        "unavailable": "Nie udało się ustalić Twojej lokalizacji",
+                        "timeout": "Ustalanie lokalizacji trwało zbyt długo. Spróbuj ponownie",
+                        "unsupported": "Twoja przeglądarka nie obsługuje lokalizacji"
+                    },
+                    "city_details_error": "Nie udało się wczytać wybranego miasta",
+                    "search_error": "Nie udało się wczytać wyników. Spróbuj ponownie",
+                    "search_hint": "Zacznij pisać, aby wyszukać miasto",
+                    "radius_label": "Promień wyszukiwania: {radius}",
+                    "radius_option": "+ {radius} km",
+                    "loading_city": "Wczytywanie wybranego miasta..."
                 }
             },
             "OptionsSeparator": {
                 "text": "LUB"
             },
             "search_bar": {
-                "SearchBar": {
-                    "clear_button_label": "Wyczyść wyszukiwanie",
-                    "search_button_label": "Szukaj"
+                "mobile": {
+                    "DialogContent": {
+                        "close_button_label": "Zamknij",
+                        "description": "Wybierz opcję"
+                    }
+                },
+                "EmptyResults": {
+                    "empty_text": "Brak wyników"
+                },
+                "Input": {
+                    "clear_button_label": "Wyczyść wyszukiwanie"
+                },
+                "SubmitButton": {
+                    "label": "Szukaj"
                 }
             },
             "select": {
@@ -165,7 +207,7 @@
                     },
                     "refine_error": {
                         "password_confirmation": {
-                            "match": "Hasła nie są takie same" 
+                            "match": "Hasła nie są takie same"
                         }
                     },
                     "server_error": {
@@ -223,7 +265,7 @@
                         },
                         "refine_error": {
                             "password_confirmation": {
-                                "match": "Hasła nie są takie same" 
+                                "match": "Hasła nie są takie same"
                             }
                         }
                     },
@@ -286,11 +328,17 @@
                 "Mobile": {
                     "drawer_trigger_text": "Filtry",
                     "drawer_title": "Filtry"
+                },
+                "type": {
+                    "Location": {
+                        "title": "Lokalizacja"
+                    }
                 }
             },
             "filter-wrapper": {
                 "MultiSelectBadge": {
-                    "count_text": "Nie wybrano | Wybrano 1 | Wybrano {count}"
+                    "count_text": "Nie wybrano | Wybrano 1 | Wybrano {count}",
+                    "remove_button_label": "Usuń filtr"
                 }
             },
             "Pagination": {

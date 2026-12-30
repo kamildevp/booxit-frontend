@@ -20,6 +20,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
   <ListboxRoot
     v-slot="slotProps"
     data-slot="listbox"
+    highlight-on-hover
     v-bind="{ ...$attrs, ...forwarded }"
     :class="cn(
       'flex flex-col overflow-hidden',

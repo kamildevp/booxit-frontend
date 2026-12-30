@@ -10,27 +10,69 @@
                 "log_in": "Log In",
                 "account": "Account"
             },
-            "combo_box": {
-                "Input": {
-                    "clear_button_label": "Clear"
+            "combobox": {
+                "Cancel": {
+                    "clear_button_label": "Clear field"
                 },
-                "Mobile": {
-                    "dialog": {
+                "Trigger": {
+                    "label": "Show options"
+                },
+                "Results": {
+                    "loading": "Loading..."
+                },
+                "mobile": {
+                    "DialogContent": {
                         "description": "Select option",
                         "close_button_label": "Close"
                     }
                 },
                 "EmptyResults": {
-                    "empty_text":"No Results"
+                    "empty_text": "No Results"
+                }
+            },
+            "location_select": {
+                "CurrentLocation": {
+                    "label": "My Location",
+                    "description": "Use your current location"
+                },
+                "InputLengthWarning": {
+                    "text": "Type at least 3 characters to see the results"
+                },
+                "LocationSelect": {
+                    "input_placeholder": "Location",
+                    "locating": "Locating...",
+                    "geolocation_error": {
+                        "denied": "Location access is blocked. Allow it in your browser's site settings and try again",
+                        "unavailable": "Couldn't determine your location",
+                        "timeout": "Finding your location took too long. Try again",
+                        "unsupported": "Your browser doesn't support location access"
+                    },
+                    "city_details_error": "Couldn't load the selected city",
+                    "search_error": "Couldn't load the results. Try again",
+                    "search_hint": "Start typing to search for a city",
+                    "radius_label": "Search radius: {radius}",
+                    "radius_option": "+ {radius} km",
+                    "loading_city": "Loading the selected city..."
                 }
             },
             "OptionsSeparator": {
                 "text": "OR"
             },
             "search_bar": {
-                "SearchBar": {
-                    "clear_button_label": "Clear search",
-                    "search_button_label": "Search"
+                "mobile": {
+                    "DialogContent": {
+                        "close_button_label": "Close",
+                        "description": "Select option"
+                    }
+                },
+                "EmptyResults": {
+                    "empty_text": "No Results"
+                },
+                "Input": {
+                    "clear_button_label": "Clear search"
+                },
+                "SubmitButton": {
+                    "label": "Search"
                 }
             },
             "select": {
@@ -165,7 +207,7 @@
                     },
                     "refine_error": {
                         "password_confirmation": {
-                            "match": "Passwords are not the same" 
+                            "match": "Passwords are not the same"
                         }
                     },
                     "server_error": {
@@ -223,7 +265,7 @@
                         },
                         "refine_error": {
                             "password_confirmation": {
-                                "match": "Passwords are not the same" 
+                                "match": "Passwords are not the same"
                             }
                         }
                     },
@@ -286,11 +328,17 @@
                 "Mobile": {
                     "drawer_trigger_text": "Filters",
                     "drawer_title": "Filters"
+                },
+                "type": {
+                    "Location": {
+                        "title": "Location"
+                    }
                 }
             },
             "filter-wrapper": {
                 "MultiSelectBadge": {
-                    "count_text": "Not selected | 1 selected | {count} selected"
+                    "count_text": "Not selected | 1 selected | {count} selected",
+                    "remove_button_label": "Remove filter"
                 }
             },
             "Pagination": {

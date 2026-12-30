@@ -5,6 +5,7 @@
       has-header
       has-filters
       :filters-schema="filtersSchema"
+      :filter-groups="filterGroups"
     >
       <template #row="{ item }">
         <OrganizationsListItem
@@ -19,13 +20,22 @@
         <OrganizationsSearchBar
           class="w-full h-fit lg:max-w-160"
           :filters-state="filtersState"
-          @apply="(value) => {
+          @submit="(value) => {
             setFilter('filters[name]', value)
+            applyFiltersAndSorting()
+          }"
+          @clear="() => {
+            setFilter('filters[name]', undefined)
             applyFiltersAndSorting()
           }"
         />
       </template>
-      <template #filters="{ getFilter, setFilter, removeFilter, applyFiltersAndSorting }">
+      <template #filters="{ getFilter, setFilter, removeAppliedFilters }">
+        <ListFiltersTypeLocation
+          :get-filter="getFilter"
+          :set-filter="setFilter"
+          :remove-applied-filters="removeAppliedFilters"
+        />
         <ListFilterWrapper
           title="Category"
           icon="ic:round-category"
@@ -41,10 +51,7 @@
           <template #titleBadge>
             <ListFilterWrapperMultiSelectBadge
               :count="getFilter('filters[service_category][]')?.length ?? 0"
-              @remove="() => {
-                removeFilter('filters[service_category][]')
-                applyFiltersAndSorting()
-              }"
+              @remove="removeAppliedFilters(['filters[service_category][]'])"
             />
           </template>
         </ListFilterWrapper>
@@ -56,9 +63,12 @@
 <script setup lang="ts">
 import z from 'zod'
 import serviceCategory, { categories } from '~~/schemas/services/category'
+import locationFilters, { locationFilterKeys } from '~~/schemas/places/locationFilters'
 
-const filtersSchema = z.object({
+const filtersSchema = locationFilters.safeExtend({
   'filters[name]': z.string().min(1).optional(),
   'filters[service_category][]': z.array(serviceCategory).optional(),
 })
+
+const filterGroups = [Object.values(locationFilterKeys)]
 </script>
