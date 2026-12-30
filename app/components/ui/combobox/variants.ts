@@ -20,7 +20,7 @@ export const iconVariants = cva(
 )
 
 export const inputVariants = cva(
-  "placeholder:text-muted-foreground flex w-full rounded-md bg-transparent py-1 outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
+  "placeholder:text-muted-foreground flex w-full min-w-0 rounded-md bg-transparent py-1 outline-hidden disabled:cursor-not-allowed disabled:opacity-50",
   {
     variants: {
       size: {

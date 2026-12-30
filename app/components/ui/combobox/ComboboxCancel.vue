@@ -17,6 +17,7 @@ const forwarded = useForwardProps(delegatedProps)
     data-slot="combobox-cancel"
     v-bind="forwarded"
     :class="props.class"
+    tabindex="0"
   >
     <slot />
   </ComboboxCancel>

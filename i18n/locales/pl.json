@@ -12,7 +12,7 @@
             },
             "combobox": {
                 "Cancel": {
-                    "clear_button_label": "Wyczyść"
+                    "clear_button_label": "Wyczyść pole"
                 },
                 "Trigger": {
                     "label": "Pokaż opcje"

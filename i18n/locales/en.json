@@ -12,7 +12,7 @@
             },
             "combobox": {
                 "Cancel": {
-                    "clear_button_label": "Clear"
+                    "clear_button_label": "Clear field"
                 },
                 "Trigger": {
                     "label": "Show options"
