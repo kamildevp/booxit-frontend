@@ -5,7 +5,7 @@
     label-key="name"
     value-key="value"
     :size
-    class="border-none bg-transparent! hover:bg-accent! shadow-none max-w-26 m-1 h-auto! self-stretch"
+    class="border-none bg-transparent! hover:bg-accent! shadow-none w-26 shrink-0 m-1 h-auto! self-stretch"
     :content-side-offset="4"
     :aria-label="$t('components.app.location_select.LocationSelect.radius_label', { radius: radiusLabel(radius) })"
     :disabled

@@ -24,6 +24,10 @@ export function useLocationRadius(location: Ref<LocationFilter | undefined>) {
   })
 
   function radiusFor(newType: LocationFilter['type']) {
+    if (!location.value && initialRadius.value !== undefined && RADIUS_VALUES[newType].includes(initialRadius.value)) {
+      return initialRadius.value
+    }
+
     return newType === type.value ? radius.value : DEFAULT_RADIUS[newType]
   }
 
