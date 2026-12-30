@@ -30,7 +30,7 @@
         :placeholder="$t('components.organizations.SearchBar.placeholder')"
         :loading="pending"
         :size
-        class="md:hidden rounded-t-[calc(var(--radius-2xl)-1px)] has-focus-visible:bg-primary/10 dark:has-focus-visible:bg-primary/20 [&_button]:border-0 [&_input]:h-11 [&_[aria-hidden=true]>div]:pl-4.25 [&_[aria-hidden=true]>div]:bg-transparent [&_input]:shadow-none"
+        class="md:hidden rounded-t-[calc(var(--radius-2xl)-1px)] has-focus-visible:bg-primary/10 dark:has-focus-visible:bg-primary/20 [&_button]:border-0 [&_input]:h-11 [&_[aria-hidden=true]>div]:pl-4.25 [&_[aria-hidden=true]>div]:bg-transparent [&_[aria-hidden=true]>div]:border-0 [&_input]:shadow-none"
         @select="onSelect"
         @submit="onSubmit"
       >

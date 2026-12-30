@@ -7,7 +7,7 @@
         :size
         :tabindex="-1"
         inputmode="none"
-        wrapper-cls="border-none"
+        wrapper-cls="border-transparent rounded-r-none"
         class="select-none caret-transparent"
         readonly
       >
@@ -28,7 +28,7 @@
 </template>
 
 <script setup lang="ts">
-import type { SearchBarVariants } from '../variants';
+import type { SearchBarVariants } from '../variants'
 
 interface Props {
   placeholder?: string
@@ -37,5 +37,4 @@ interface Props {
 
 defineProps<Props>()
 const searchTerm = defineModel<string>('searchTerm')
-
 </script>
