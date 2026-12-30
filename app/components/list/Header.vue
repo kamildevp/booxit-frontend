@@ -10,7 +10,8 @@
       <ListFiltersMobile
         v-if="hasFilters"
         v-model:filters-state="filtersState"
-        @apply="emit('apply')"
+        :filter-groups="filterGroups"
+        @apply="(replace) => emit('apply', replace)"
       >
         <template #default="slotProps">
           <slot
@@ -38,12 +39,13 @@ const { scrollDir } = useScroll()
 interface Props {
   hasFilters?: boolean
   sortableColumns?: SortingState
+  filterGroups?: string[][]
 }
 defineProps<Props>()
 const filtersState = defineModel<FiltersState>('filtersState', { required: true })
 const sortingState = defineModel<SortingState>('sortingState', { required: true })
 const emit = defineEmits<{
-  (e: 'apply'): void
+  (e: 'apply', replace?: boolean): void
 }>()
 
 const getFiltersUtils = <S extends ZodObject>() => ({

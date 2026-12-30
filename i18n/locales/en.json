@@ -332,7 +332,8 @@
             },
             "filter-wrapper": {
                 "MultiSelectBadge": {
-                    "count_text": "Not selected | 1 selected | {count} selected"
+                    "count_text": "Not selected | 1 selected | {count} selected",
+                    "remove_button_label": "Remove filter"
                 }
             },
             "Pagination": {

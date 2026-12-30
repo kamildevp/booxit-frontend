@@ -8,12 +8,13 @@
     <ListFiltersDesktop
       v-if="hasFilters"
       v-model:filters-state="localFiltersState"
+      :filter-groups="filterGroups"
       @apply="applyFiltersAndSorting"
     >
       <template #default="{ getFiltersUtils, ...slotProps }">
         <slot
           name="filters"
-          v-bind="{ ...getFiltersUtils<S>(), applyFiltersAndSorting, ...slotProps }"
+          v-bind="{ ...getFiltersUtils<S>(), ...slotProps }"
         />
       </template>
     </ListFiltersDesktop>
@@ -23,6 +24,7 @@
         v-model:filters-state="localFiltersState"
         v-model:sorting-state="localSortingState"
         :has-filters="hasFilters"
+        :filter-groups="filterGroups"
         :sortable-columns="sortableColumns"
         @apply="applyFiltersAndSorting"
       >
@@ -35,7 +37,7 @@
         <template #filters="{ getFiltersUtils, ...slotProps }">
           <slot
             name="filters"
-            v-bind="{ ...getFiltersUtils<S>(), applyFiltersAndSorting, ...slotProps }"
+            v-bind="{ ...getFiltersUtils<S>(), ...slotProps }"
           />
         </template>
       </ListHeader>
@@ -69,7 +71,7 @@
 <script setup lang="ts" generic="R extends PaginatorRequest, S extends ZodObject">
 import type { ZodObject } from 'zod'
 import type { PaginatorRequest } from '~~/types/api'
-import type { SortingState } from '~~/types/list'
+import type { FilterKey, FiltersState, SortingState } from '~~/types/list'
 
 const { scrollDir } = useScroll()
 
@@ -79,6 +81,7 @@ interface Props {
   hasHeader?: boolean
   filtersSchema?: S
   sortableColumns?: SortingState
+  filterGroups?: FilterKey<S>[][]
 }
 const props = defineProps<Props>()
 const {
@@ -101,7 +104,17 @@ const {
 const localFiltersState = ref([...filtersState.value])
 const localSortingState = ref([...sortingState.value])
 
-function applyFiltersAndSorting() {
-  updateFiltersAndSorting(localFiltersState.value, localSortingState.value)
+watch(filtersState, (value) => {
+  if (serializeFilters(value) !== serializeFilters(localFiltersState.value)) {
+    localFiltersState.value = [...value]
+  }
+})
+
+function serializeFilters(filters: FiltersState) {
+  return JSON.stringify(Object.entries(createListQuery(1, 1, filters, [])).sort())
+}
+
+function applyFiltersAndSorting(replace: boolean = false) {
+  updateFiltersAndSorting(localFiltersState.value, localSortingState.value, replace)
 }
 </script>

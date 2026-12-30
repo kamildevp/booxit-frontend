@@ -4,17 +4,21 @@
     default-value="item"
   >
     <UiAccordionItem value="item">
-      <UiAccordionTrigger class="cursor-pointer bg-accent text-accent-foreground hover:no-underline p-2 px-4 text-sm xl:text-lg items-center">
-        <div class="flex items-center gap-2">
-          <Icon
-            v-if="icon"
-            :name="icon"
-            size="24"
-          />
-          {{ $te(title) ? $t(title) : title }}
+      <div class="relative">
+        <UiAccordionTrigger class="cursor-pointer bg-accent text-accent-foreground hover:no-underline p-2 px-4 text-sm xl:text-lg items-center">
+          <div class="flex items-center gap-2">
+            <Icon
+              v-if="icon"
+              :name="icon"
+              size="24"
+            />
+            {{ $te(title) ? $t(title) : title }}
+          </div>
+        </UiAccordionTrigger>
+        <div class="absolute inset-y-0 right-12 flex items-center">
+          <slot name="titleBadge" />
         </div>
-        <slot name="titleBadge" />
-      </UiAccordionTrigger>
+      </div>
       <UiAccordionContent class="p-2">
         <slot />
       </UiAccordionContent>

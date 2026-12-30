@@ -23,3 +23,17 @@ export const setFilter = <
   filtered.push({ id, value })
   return filtered
 }
+
+export const countActiveFilters = (filtersState: FiltersState, filterGroups: string[][] = []) => {
+  const counted = new Set<string>()
+  for (const filter of filtersState) {
+    if (filter.value === undefined || (Array.isArray(filter.value) && filter.value.length === 0)) {
+      continue
+    }
+
+    const group = filterGroups.findIndex(keys => keys.includes(filter.id))
+    counted.add(group === -1 ? filter.id : `group:${group}`)
+  }
+
+  return counted.size
+}

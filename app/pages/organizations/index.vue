@@ -29,7 +29,7 @@
           }"
         />
       </template>
-      <template #filters="{ getFilter, setFilter, removeFilter, applyFiltersAndSorting }">
+      <template #filters="{ getFilter, setFilter, removeAppliedFilters }">
         <ListFilterWrapper
           title="Category"
           icon="ic:round-category"
@@ -45,10 +45,7 @@
           <template #titleBadge>
             <ListFilterWrapperMultiSelectBadge
               :count="getFilter('filters[service_category][]')?.length ?? 0"
-              @remove="() => {
-                removeFilter('filters[service_category][]')
-                applyFiltersAndSorting()
-              }"
+              @remove="removeAppliedFilters(['filters[service_category][]'])"
             />
           </template>
         </ListFilterWrapper>

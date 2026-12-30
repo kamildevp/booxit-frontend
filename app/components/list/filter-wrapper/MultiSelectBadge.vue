@@ -5,13 +5,17 @@
   >
     {{ $t('components.list.filter-wrapper.MultiSelectBadge.count_text', { count }) }}
     <UiButton
+      type="button"
       variant="ghost"
-      class="w-5 h-5"
+      class="size-6 rounded-full focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
       size="icon-sm"
-      as-child
-      @click.stop="emit('remove')"
+      :aria-label="$t('components.list.filter-wrapper.MultiSelectBadge.remove_button_label')"
+      @click="emit('remove')"
     >
-      <Icon name="ic:baseline-close" />
+      <Icon
+        name="ic:baseline-close"
+        aria-hidden="true"
+      />
     </UiButton>
   </UiBadge>
 </template>

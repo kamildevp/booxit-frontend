@@ -30,6 +30,7 @@
         <ListFiltersContent
           ref="filtersContent"
           v-model:filters-state="filtersState"
+          :filter-groups="filterGroups"
           @apply="onApply"
         >
           <template #default="slotProps">
@@ -45,11 +46,15 @@
 <script setup lang="ts">
 import type { FiltersState } from '~~/types/list'
 
+interface Props {
+  filterGroups?: string[][]
+}
+const props = defineProps<Props>()
 const filtersState = defineModel<FiltersState>('filtersState', { required: true })
 const emit = defineEmits<{
-  (e: 'apply'): void
+  (e: 'apply', replace?: boolean): void
 }>()
-const activeFiltersCount = computed(() => filtersState.value.filter(el => !Array.isArray(el.value) || el.value.length > 0).length)
+const activeFiltersCount = computed(() => countActiveFilters(filtersState.value, props.filterGroups))
 const open = ref(false)
 const filtersContentRef = useTemplateRef('filtersContent')
 
@@ -57,8 +62,10 @@ watch(open, () => {
   filtersContentRef.value?.resetLocalFiltersState()
 })
 
-function onApply() {
-  open.value = false
-  emit('apply')
+function onApply(source: 'panel' | 'filter', replace?: boolean) {
+  if (source === 'panel') {
+    open.value = false
+  }
+  emit('apply', replace)
 }
 </script>
